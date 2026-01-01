@@ -1,0 +1,23 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30        # test duration in seconds
+      arrivalRate: 100     # requests per second
+  processor: "./functions.cjs"
+  plugins:
+    metrics-by-endpoint: false   # disable default warnings
+  defaults:
+    headers:
+      Content-Type: "application/json"
+      Authorization: "{{ Authorization }}"   # dynamically set
+
+scenarios:
+  - name: "Create random donation"
+    flow:
+      - function: "setRandomHeaders"
+      - post:
+          url: "/donations"
+          json:
+            beneficiaryId: "{{ beneficiaryId }}"
+            amount: "{{ amount }}"
+            description: "Load test donation"
