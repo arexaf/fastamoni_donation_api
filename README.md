@@ -1,4 +1,4 @@
-# Donation API
+# Fastamoni Donation API
 
 A web service built using **Node.js** that allows users to create accounts, manage wallets, make donations to other users, and track transactions. This API is designed to be **deployed to Render** and can be consumed from any client (web, mobile, or other services).
 
